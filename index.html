@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover Support Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    
+    <div class="support-button" id="supportButton">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" fill="currentColor"/>
+        </svg>
+        Support
+    </div>
+
+    <div class="chat-window" id="chatWindow" style="display: none;">
+        <div class="chat-header">
+            <h3>Cover Support Assistant</h3>
+            <button class="close-btn" id="closeChat">×</button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                Hello! I'm your Cover Support Assistant. How can I help you today?
+            </div>
+        </div>
+        
+        <div class="chat-input-area">
+            <div class="input-container">
+                <textarea id="userMessage" placeholder="Describe your problem..." rows="2"></textarea>
+                <div class="action-buttons">
+                    <button id="captureScreenshotBtn" class="capture-btn" title="Capture Screenshot">
+                        📸 Capture Error
+                    </button>
+                    <button id="uploadFileBtn" class="upload-btn" title="Upload Screenshot">
+                        📎 Upload
+                    </button>
+                    <button id="sendBtn" class="send-btn">
+                        Send →
+                    </button>
+                </div>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            </div>
+        </div>
+    </div>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>

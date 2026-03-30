@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover Support - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="admin-nav">
+            <h1>Cover Support Admin</h1>
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="problems">Problems</button>
+                <button class="tab-btn" data-tab="tickets">Tickets</button>
+                <button class="tab-btn" data-tab="logs">Logs</button>
+                <button class="tab-btn" data-tab="stats">Statistics</button>
+                <button class="tab-btn" data-tab="sessions">📊 Sessions Chat</button>
+            </div>
+        </nav>
+        
+        <div class="tab-content active" id="problems-tab">
+            <div class="action-bar">
+                <button id="addProblemBtn" class="btn-primary">+ Add New Problem</button>
+            </div>
+            <div id="problemsList" class="problems-list"></div>
+        </div>
+        
+        <div class="tab-content" id="tickets-tab">
+            <div class="filters">
+                <select id="ticketFilter">
+                    <option value="all">All Tickets</option>
+                    <option value="open">Open</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+            </div>
+            <div id="ticketsList" class="tickets-list"></div>
+        </div>
+        
+        <div class="tab-content" id="logs-tab">
+            <div id="logsList" class="logs-list"></div>
+        </div>
+        
+        <div class="tab-content" id="stats-tab">
+            <div id="statsDisplay" class="stats-dashboard"></div>
+        </div>
+        
+        <!-- Nouvel onglet pour les sessions chat -->
+        <div class="tab-content" id="sessions-tab">
+            <h2 style="margin-bottom: 20px;">📊 Historique des Conversations</h2>
+            <div id="sessionsList" class="sessions-list"></div>
+        </div>
+    </div>
+    
+    <!-- Modal for adding/editing problems -->
+    <div id="problemModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add New Problem</h2>
+            <form id="problemForm">
+                <input type="hidden" id="problemId">
+                <div class="form-group">
+                    <label>Title:</label>
+                    <input type="text" id="title" required>
+                </div>
+                <div class="form-group">
+                    <label>Keywords (comma-separated):</label>
+                    <input type="text" id="keywords" required>
+                </div>
+                <div class="form-group">
+                    <label>Error Code:</label>
+                    <input type="text" id="errorCode">
+                </div>
+                <div class="form-group">
+                    <label>Description:</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Solution:</label>
+                    <textarea id="solution" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Category:</label>
+                    <input type="text" id="category">
+                </div>
+                <button type="submit" class="btn-primary">Save</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="js/admin.js"></script>
+    <script src="js/tickets.js"></script>
+</body>
+</html>
