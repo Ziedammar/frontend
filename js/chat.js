@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api/support';
+const API_URL = 'https://backend-vsc1.onrender.com';
 
 let currentScreenshot = null;
 let sessionId = null;
