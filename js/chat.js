@@ -256,7 +256,8 @@ async function sendImageForAnalysis() {
         formData.append('screenshot', currentScreenshot);
         formData.append('message', 'Analyse de capture');
         
-        const response = await fetch(API_URL, {
+        // CORRECTION ICI : On appelle l'URL racine pour l'analyse
+        const response = await fetch(API_URL, { 
             method: 'POST',
             body: formData
         });
@@ -264,67 +265,59 @@ async function sendImageForAnalysis() {
         const data = await response.json();
         hideTypingIndicator();
         
-        if (data.success && data.solution) {
+        // On affiche la réponse du Bot
+        if (data.solution) {
             addMessage(data.solution, 'bot');
             await saveMessage('bot', data.solution);
-        } else if (data.message) {
-            addMessage(data.message, 'bot');
-            await saveMessage('bot', data.message);
         } else {
-            addMessage('Aucune solution trouvée. Ticket créé.', 'bot');
+            addMessage(data.message || 'Analyse terminée.', 'bot');
+            await saveMessage('bot', data.message || 'Analyse terminée.');
         }
         
     } catch (error) {
         hideTypingIndicator();
         addMessage('Erreur réseau. Vérifiez le backend.', 'bot');
     }
-    
     currentScreenshot = null;
 }
 
 // ========== ENVOI DE MESSAGE TEXTE ==========
 async function sendMessage() {
     const message = userMessage.value.trim();
-    
     if (!message && !currentScreenshot) return;
-    
+
     if (message) {
         addMessage(message, 'user');
-        await saveMessage('user', message);
+        await saveMessage('user', message); // Sauvegarde dans Aiven
     }
-    
+
     userMessage.value = '';
     showTypingIndicator();
-    
+
     try {
         const formData = new FormData();
         if (message) formData.append('message', message);
-        if (currentScreenshot) formData.append('screenshot', currentScreenshot);
         
+        // CORRECTION ICI : Utilisation de API_URL (la route POST /)
         const response = await fetch(API_URL, {
             method: 'POST',
             body: formData
         });
-        
+
         const data = await response.json();
         hideTypingIndicator();
-        
-        if (data.success && data.solution) {
+
+        if (data.solution) {
             addMessage(data.solution, 'bot');
             await saveMessage('bot', data.solution);
         } else if (data.message) {
             addMessage(data.message, 'bot');
             await saveMessage('bot', data.message);
-        } else {
-            addMessage('Aucune solution trouvée. Ticket créé.', 'bot');
         }
-        
     } catch (error) {
         hideTypingIndicator();
-        addMessage('Erreur réseau. Vérifiez le backend.', 'bot');
+        addMessage('Erreur de réponse du bot.', 'bot');
     }
-    
-    currentScreenshot = null;
 }
 
 // ========== AFFICHER UN MESSAGE ==========
